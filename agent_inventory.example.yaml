@@ -1,0 +1,52 @@
+# Fictional example inventory for reading. The checker runs on the JSON version,
+# agent_inventory.example.json, so it needs no dependencies.
+# Company: Northbridge Health (fictional)
+
+company: Northbridge Health (fictional)
+inventory_date: 2027-01-01
+agents:
+  - name: claims-intake-assistant
+    purpose: Reads incoming claim documents, extracts fields, and drafts a claim record for a human to approve.
+    owner: Maria Chen, Revenue Cycle Systems
+    risk_tier: high
+    data_access: { phi: true, pii: true }
+    tools:
+      - { name: read_claim_document, scope: "claims:read", access: read, high_impact: false }
+      - { name: draft_claim_record, scope: "claims:draft", access: write, high_impact: false }
+      - { name: submit_claim, scope: "claims:submit", access: write, high_impact: true }
+    human_gate_for_write: true
+    logging_enabled: true
+    audit_log_retention_days: 365
+    approval: { approved_by: Security and Compliance Review Board, date: 2026-11-18, record_id: APR-2026-114 }
+    last_recertified: 2026-12-15
+    model: { provider: Example Model Provider, name: example-model-2, vendor_baa_signed: true }
+
+  - name: prior-auth-helper
+    purpose: Gathers clinical notes and submits prior authorization requests to payers.
+    owner: ""            # GAP: no owner named
+    risk_tier: high
+    data_access: { phi: true, pii: true }
+    tools:
+      - { name: read_clinical_notes, scope: "clinical:read", access: read, high_impact: false }
+      - { name: submit_prior_auth, scope: "priorauth:submit", access: write, high_impact: true }
+    human_gate_for_write: false   # GAP: submits to payers with no human gate
+    logging_enabled: false        # GAP: PHI access with no logging
+    audit_log_retention_days: 0
+    approval: { approved_by: Utilization Management Lead, date: 2026-10-02, record_id: APR-2026-087 }
+    last_recertified: 2026-12-20
+    model: { provider: Example Model Provider, name: example-model-2, vendor_baa_signed: true }
+
+  - name: support-ticket-triage
+    purpose: Sorts member support tickets and drafts replies for the support team.
+    owner: Devon Alvarez, Member Support
+    risk_tier: medium
+    data_access: { phi: false, pii: true }
+    tools:
+      - { name: read_support_tickets, scope: "support:read", access: read, high_impact: false }
+      - { name: draft_reply, scope: "", access: write, high_impact: false }   # GAP: no scope listed
+    human_gate_for_write: true
+    logging_enabled: true
+    audit_log_retention_days: 180
+    approval: { approved_by: "", date: "", record_id: "" }   # GAP: no approval record
+    last_recertified: 2026-08-01   # GAP: stale, over 90 days before 2027-01-01
+    model: { provider: Example Model Provider, name: example-model-1, vendor_baa_signed: false }

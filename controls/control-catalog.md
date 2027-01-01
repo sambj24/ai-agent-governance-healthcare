@@ -1,0 +1,30 @@
+# AI Agent Control Catalog for Regulated Healthcare
+
+Fourteen controls for AI agents that touch PHI, PII, or production tools. Each control names the risk it addresses and the evidence an auditor or customer security review will ask for.
+
+Framework mappings are indicative. They point to where a control lines up in NIST AI RMF, ISO/IEC 42001, HIPAA, HITRUST, and SOC 2. They are a starting point for your own mapping, not a claim of certification or compliance.
+
+| ID | Control | Risk it addresses | Evidence to keep | Indicative mapping |
+| --- | --- | --- | --- | --- |
+| AG-01 | Named owner for every agent. One person is accountable for purpose, access, and shutdown. | Orphan agents nobody can explain or turn off. | Agent inventory with owner name and team, reviewed on a schedule. | NIST AI RMF Govern 1.1, 2.1; ISO/IEC 42001 5.3, 6.1; SOC 2 CC1.3 |
+| AG-02 | Approval record before production access. Security and compliance sign off on purpose, data, and tools. | Agents reach PHI or production tools with no review. | Dated approval record with approver, scope approved, and conditions. | NIST AI RMF Govern 1.2, Map 1.1; ISO/IEC 42001 6.1, 8.2; HIPAA 164.308(a)(1); HITRUST 09.a; SOC 2 CC3.2 |
+| AG-03 | Agent identity separate from human identity. Each agent has its own credentials, never a shared human login. | Actions cannot be traced to the agent; revoking one person breaks or exposes the agent. | Identity register showing agent accounts, credential type, and rotation. | NIST AI RMF Manage 2.2; HIPAA 164.312(a)(1), 164.312(d); HITRUST 01.b; SOC 2 CC6.1 |
+| AG-04 | Least-privilege tool scopes. Every tool the agent can call is listed with a named scope and read or write access. | Agent can reach tools and data beyond its job, so a bad prompt or bug does more damage. | Tool and scope list per agent, tied to the approval record. | NIST AI RMF Manage 2.2; ISO/IEC 42001 8.3; HIPAA 164.312(a)(1); HITRUST 01.c; SOC 2 CC6.1, CC6.3 |
+| AG-05 | Human gate for write and high-impact actions. A person approves before the agent submits, sends, deletes, pays, or changes a record. | Agent takes an irreversible or member-affecting action on its own. | Gate configuration plus approval logs showing who approved what and when. | NIST AI RMF Govern 1.3, Manage 2.1; ISO/IEC 42001 8.3, 9.1; SOC 2 CC7.2 |
+| AG-06 | PHI and PII boundary rules. State what data the agent may read, where it may send it, and what must never leave your environment. | PHI leaks into prompts, logs, vendor systems, or member-facing output. | Data flow note per agent, approved data classes, and vendor data terms. | NIST AI RMF Map 2.1, Manage 2.3; HIPAA 164.502(b), 164.514(d); HITRUST 09.b; SOC 2 CC6.5, P1.1 |
+| AG-07 | Logging and audit trail. Log tool calls, data accessed, decisions, and approvals, with retention that matches your audit needs. | No way to reconstruct what the agent did after an incident or a complaint. | Sample audit logs, retention setting, and a log review record. | NIST AI RMF Manage 4.1; ISO/IEC 42001 9.1; HIPAA 164.312(b); HITRUST 09.aa; SOC 2 CC7.2, CC7.3 |
+| AG-08 | Model and vendor inventory. Track provider, model, version, and contract. A signed BAA is required before PHI goes to a vendor. | Unknown subprocessors touch PHI with no contract cover. | Vendor register with model versions, BAA status, and review dates. | NIST AI RMF Govern 6.1, Map 4.1; ISO/IEC 42001 8.4; HIPAA 164.308(b)(1); HITRUST 09.c; SOC 2 CC9.2 |
+| AG-09 | Prompt and input handling rules. Treat user input, documents, and tool output as untrusted. Block instructions that try to widen the agent's access. | Prompt injection turns the agent into a path around your controls. | Input handling design note and test cases with results. | NIST AI RMF Manage 2.4; ISO/IEC 42001 8.3; SOC 2 CC6.6, CC7.1 |
+| AG-10 | Output review for clinical or member-facing content. A qualified person reviews, or the output is clearly labeled and bounded. | Wrong or unsafe guidance reaches a patient or member under your name. | Review workflow, sampling records, and escalation path. | NIST AI RMF Map 3.1, Manage 4.2; ISO/IEC 42001 8.3, 9.1; SOC 2 CC7.4 |
+| AG-11 | Incident response for agent misuse. Your IR plan names agent scenarios: runaway actions, data exposure, wrong output at scale. | Team improvises during the first agent incident. | IR plan section for agents, tabletop record, and contact list. | NIST AI RMF Manage 4.3; ISO/IEC 42001 10.1; HIPAA 164.308(a)(6); HITRUST 09.ab; SOC 2 CC7.4, CC7.5 |
+| AG-12 | Access recertification every 90 days. Owner confirms the agent still needs each tool, scope, and data class. | Access piles up and stays after the need ends. | Dated recertification record per agent with changes made. | NIST AI RMF Govern 1.5, Manage 4.1; HIPAA 164.308(a)(4); HITRUST 01.d; SOC 2 CC6.2, CC6.3 |
+| AG-13 | Change control for prompts, tools, and models. Changes go through review and testing before production. | A prompt or model swap quietly changes behavior with PHI. | Change log with reviewer, test result, and rollback note. | NIST AI RMF Manage 2.1, 4.1; ISO/IEC 42001 8.1, 10.2; SOC 2 CC8.1 |
+| AG-14 | Kill switch and access revocation. One documented action stops the agent and revokes its credentials fast. | A misbehaving agent keeps acting while the team hunts for the off switch. | Runbook plus a timed test record showing the switch works. | NIST AI RMF Manage 2.2, 4.3; HIPAA 164.312(a)(2)(ii); SOC 2 CC7.3, CC7.4 |
+
+## How to use this catalog
+
+1. List every agent you run, including pilots and vendor agents with access to your data.
+2. Score each agent against the 14 controls. Mark what you can prove with evidence, not what you intend to do.
+3. Fix gaps in this order: owner and approval first, then scopes and human gates, then logging, then recertification.
+4. Run `check_agents.py` against your inventory to catch the common gaps automatically.
+5. Keep the evidence where your GRC tool or audit folder already lives. Auditors ask for records, not intentions.
