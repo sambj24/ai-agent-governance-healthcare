@@ -8,7 +8,7 @@ This pack is a small, practical answer. It has a control catalog, an evidence ch
 
 - Healthcare and pharma teams putting AI agents near PHI, PII, or production systems
 - Security and GRC owners who need controls and evidence, not slideware
-- Fractional CISOs and advisors who need a repeatable way to assess agent risk
+- Technology executives and advisors who need a repeatable way to assess agent risk
 - Founders whose enterprise deals stall on AI and security questionnaires
 
 ## What is inside
@@ -75,7 +75,7 @@ Every company, agent, person, and record in this repo is fictional. Northbridge 
 
 ## Author
 
-Joseph Sambuco, fractional CISO and AI governance advisor for regulated healthcare. HITRUST, HIPAA, SOC 2, and the controls and evidence behind them. Twenty-five years across healthcare security, cloud architecture, and platform engineering.
+Joseph Sambuco, technology executive and AI governance advisor for regulated healthcare. HITRUST, HIPAA, SOC 2, and the controls and evidence behind them. Twenty-five years across healthcare security, cloud architecture, and platform engineering.
 
 ## License
 

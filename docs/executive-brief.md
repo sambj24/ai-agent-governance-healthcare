@@ -40,4 +40,4 @@ If management can answer with records, your AI program can move. If the answers 
 
 ---
 
-Joseph Sambuco, fractional CISO and AI governance advisor for regulated healthcare. HITRUST, HIPAA, SOC 2, and the controls and evidence behind them.
+Joseph Sambuco, technology executive and AI governance advisor for regulated healthcare. HITRUST, HIPAA, SOC 2, and the controls and evidence behind them.
